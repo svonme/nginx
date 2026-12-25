@@ -1,0 +1,123 @@
+<!doctype html>
+<html style="font-size: 16px;" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service Unavailable</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #2b1b24;
+            background: #fff3ee;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 86% 12%, rgba(255, 180, 139, .34), transparent 28%),
+                radial-gradient(circle at 10% 88%, rgba(255, 216, 147, .30), transparent 30%),
+                #fff3ee;
+        }
+
+        .page {
+            position: relative;
+            width: min(660px, 100%);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .86);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, .80);
+            box-shadow: 0 24px 70px rgba(155, 87, 57, .16);
+            backdrop-filter: blur(16px);
+        }
+
+        .page::before {
+            content: "";
+            display: block;
+            height: 7px;
+            background: linear-gradient(90deg, #d45252, #e8755e 58%, #f0a45c);
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(48px, 9vw, 82px) clamp(28px, 8vw, 70px) clamp(42px, 8vw, 68px);
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: #c25c4d;
+            font-size: .76rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 480px;
+            margin: 0;
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            letter-spacing: -.045em;
+            line-height: 1.04;
+        }
+
+        .message {
+            max-width: 470px;
+            margin: 20px 0 30px;
+            color: #806d70;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .home-link {
+            padding: 13px 19px;
+            border-radius: 12px;
+            color: #fff;
+            background: #c44d45;
+            box-shadow: 0 10px 22px rgba(196, 77, 69, .24);
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .home-link:hover,
+        .home-link:focus-visible {
+            background: #aa3d39;
+            box-shadow: 0 13px 27px rgba(196, 77, 69, .32);
+            transform: translateY(-2px);
+        }
+
+        .home-link:focus-visible { outline: 3px solid rgba(196, 77, 69, .28); outline-offset: 3px; }
+
+        @media (max-width: 680px) {
+            body { padding: 16px; }
+            .page { border-radius: 22px; }
+            .content { padding: 42px 24px 34px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .home-link { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page" aria-labelledby="page-title">
+        <section class="content">
+            <p class="eyebrow">Temporary service issue</p>
+            <h1 id="page-title">Something went wrong on our side.</h1>
+            <p class="message">The service is temporarily unavailable. Please wait a moment and try again.</p>
+            <a class="home-link" href="/">Back to home</a>
+        </section>
+    </main>
+</body>
+</html>

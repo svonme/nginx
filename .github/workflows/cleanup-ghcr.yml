@@ -1,0 +1,38 @@
+name: Cleanup Nginx image
+
+on:
+  schedule:
+    # Clean up once a day at 00:30 Shanghai time.
+    - cron: "30 0 * * *"
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
+
+permissions:
+  packages: write
+
+concurrency:
+  group: cleanup-ghcr
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve GHCR package name
+        id: package
+        shell: bash
+        run: |
+          package_name="${GITHUB_REPOSITORY#*/}"
+          package_name="${package_name,,}"
+          echo "name=$package_name" >> "$GITHUB_OUTPUT"
+          echo "Cleaning ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$package_name (keeping 5 versions)."
+
+      - name: Delete old container versions
+        uses: actions/delete-package-versions@v5
+        with:
+          owner: ${{ github.repository_owner }}
+          package-name: ${{ steps.package.outputs.name }}
+          package-type: container
+          min-versions-to-keep: 5
+          token: ${{ secrets.GITHUB_TOKEN }}
