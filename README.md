@@ -1,6 +1,6 @@
 # OpenResty Nginx 镜像
 
-本仓库用于构建和发布基于 `openresty/openresty:1.31-alpine` 的 Nginx 镜像。镜像内置主配置、错误页面和公共配置片段，并从 `/works/vhost/*.conf` 加载运行时虚拟主机配置。
+本仓库构建并发布基于 `openresty/openresty:1.31.9.1-2-bookworm` 的 Nginx 镜像。镜像内置主配置、错误页面和公共配置片段，并从 `/works/vhost/*.conf` 加载运行时虚拟主机配置。
 
 ## 本地构建
 
@@ -45,22 +45,22 @@ docker run -d \
 访问 `http://localhost:8080/`，预期会返回 `OpenResty is running`。检查配置并查看错误日志：
 
 ```bash
-docker exec svon-nginx /usr/local/openresty/bin/openresty -t
+docker exec svon-nginx openresty -t
 docker exec svon-nginx tail -f /usr/local/openresty/nginx/logs/error.log
 ```
 
 修改已挂载的虚拟主机配置后，先运行配置检查，再重载 Nginx：
 
 ```bash
-docker exec svon-nginx /usr/local/openresty/bin/openresty -t
-docker exec svon-nginx /usr/local/openresty/bin/openresty -s reload
+docker exec svon-nginx openresty -t
+docker exec svon-nginx openresty -s reload
 ```
 
 镜像声明了 80 和 443 端口。上面的示例只监听 HTTP；启用 HTTPS 时，需要在虚拟主机中配置 `listen 443 ssl`，并挂载证书文件到容器中，再在 `ssl_certificate` 和 `ssl_certificate_key` 中填写容器内路径。
 
 ## 从 GHCR 使用
 
-推送到 `master` 分支后，GitHub Actions 会构建并发布 `ghcr.io/svonme/nginx`，标签包括 `latest` 和 `YYYYMMDD-SHA前8位`。拉取并运行：
+推送到 `master` 分支后，GitHub Actions 会构建并发布 `ghcr.io/svonme/nginx`，标签包括 `latest` 和 `YYYYMMDD-SHA前8位`。构建时执行 `openresty -t`；在构建机上的配置检查不能证明 CentOS 7 的 3.10 内核一定可运行，仍需在目标宿主机验证。拉取并运行：
 
 ```bash
 docker pull ghcr.io/svonme/nginx:latest
